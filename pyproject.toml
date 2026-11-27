@@ -1,0 +1,33 @@
+[project]
+name = "compliance-assistant"
+version = "0.1.0"
+description = "Aviation AI compliance assistant: hybrid RAG over the EU AI Act and EASA AI guidance, with verified citations."
+requires-python = ">=3.12"
+dependencies = [
+    "rank-bm25==0.2.2",
+    "chromadb==1.5.9",
+    "fastembed==0.9.1",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.4",
+    "beautifulsoup4==4.15.0",
+    "lxml==6.2.0",
+    "pymupdf==2.2",
+    "requests==2.34.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

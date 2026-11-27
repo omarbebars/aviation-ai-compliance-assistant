@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Source documents and generated data (rebuild with scripts/download_sources.py)
+data/raw/
+data/processed/
+data/index/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
