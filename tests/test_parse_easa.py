@@ -9,7 +9,7 @@ RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 
 def test_objective_ids():
     text = "Objective DA-01: x\nAnticipated MOC SU-LM-14:\nObjective SURK-DA-07: y\nsee Objective CO-01"
-    assert [m.groups() for m in OBJ.finditer(text)] == [
+    assert [m.groups()[:2] for m in OBJ.finditer(text)] == [
         ("Objective", "DA-01"), ("Anticipated MOC", "SU-LM-14"), ("Objective", "SURK-DA-07")
     ]  # inline mentions ("see Objective CO-01") are not definitions
 
@@ -33,7 +33,10 @@ def cp3():
 
 
 def test_issue2_objectives(cp2):
-    assert sum(k.startswith("Objective ") for k in cp2) == 132
+    assert sum(k.startswith("Objective ") for k in cp2) == 134
+    # Defined on p. 91; an earlier table on p. 86 only lists it.
+    assert cp2["Objective EXP-01"].page == 91
+    assert {"Objective DM-02-SL", "Objective DM-02-UL"} <= set(cp2)
     da01 = cp2["Objective DA-01"]
     assert da01.parent_id == "C.3.1.1" and da01.page == 53 and not da01.proposed
     assert da01.text.startswith("Objective DA-01: The applicant should describe")

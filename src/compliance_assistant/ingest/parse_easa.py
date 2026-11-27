@@ -23,8 +23,9 @@ BOILERPLATE = re.compile(
 )
 LETTER = re.compile(r"^([A-Z])\.\s")  # "C. AI trustworthiness guidelines"
 NUMBER = re.compile(r"^(\d+(?:\.\d+)*)\.\s")  # "3.1.2. Requirements ..."
-OBJ_ID = r"[A-Z]{1,4}(?:-[A-Z]{1,4})*-\d{2}(?:-\d+)?"  # DA-01, SU-LM-14, SUR-DA-11, R-MDP-03-4
-OBJ = re.compile(rf"^(Objective|Anticipated MOC)\s+({OBJ_ID})\b:?", re.MULTILINE)
+# DA-01, SU-LM-14, SUR-DA-11, R-MDP-03-4, DM-02-SL
+OBJ_ID = r"[A-Z]{1,4}(?:-[A-Z]{1,4})*-\d{2}(?:-[A-Z0-9]+)?"
+OBJ = re.compile(rf"^(Objective|Anticipated MOC)\s+({OBJ_ID})\b(\s*:)?", re.MULTILINE)
 OBJ_REF = re.compile(rf"\b(?:Objectives?|MOC)\s+({OBJ_ID})\b")
 
 
@@ -100,18 +101,23 @@ def parse(path: Path, doc_id: str) -> list[Chunk]:
                   if not sid.endswith(r)],
         )
 
+    # Objectives are also restated in tables and use-case chapters. The defining occurrence is
+    # the first one followed by a colon ("Objective EXP-01:"), else the first one at all.
+    defining: dict[str, int] = {}
+    for m in OBJ.finditer(stream):
+        key = f"{m.group(1)} {m.group(2)}"
+        if key not in defining or (m.group(3) and not OBJ.match(stream, defining[key]).group(3)):
+            defining[key] = m.start()
+
     chunks: list[Chunk] = []
-    seen: set[str] = set()  # objectives are restated in later use-case chapters; first = definition
     for i, (sid, title, start) in enumerate(located):
         end = located[i + 1][2] if i + 1 < len(located) else len(stream)
         body = stream[start:end].split("\n", 1)[1] if "\n" in stream[start:end] else ""
         body_start = end - len(body)
-        marks = []
-        for m in OBJ.finditer(body):
-            key = f"{m.group(1)} {m.group(2)}"
-            if key not in seen:
-                seen.add(key)
-                marks.append(m)
+        marks = [
+            m for m in OBJ.finditer(body)
+            if defining[f"{m.group(1)} {m.group(2)}"] == body_start + m.start()
+        ]
         # Free text: everything outside objective / MOC blocks.
         free, cursor = [], 0
         for j, m in enumerate(marks):
