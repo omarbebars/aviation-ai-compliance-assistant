@@ -17,6 +17,27 @@
 - EASA footnotes are mixed into body text.
 - Chunks up to about 4,700 characters; bge-small truncates at 512 tokens, so the tail of long chunks is invisible to dense retrieval (BM25 still sees it).
 
+### Retrieval: done
+- BM25 (`rank_bm25`), dense (OpenAI `text-embedding-3-small` in local Chroma; local CPU embedding took over 10 min and swapped on 8 GB RAM, the API takes 20 s and about $0.01), hybrid with RRF (k=60, fused from top 50 of each).
+- CLI: `python -m compliance_assistant.retrieval "query" --mode bm25|dense|hybrid`.
+
+### Golden set: drafted, not verified
+- 40 items in `eval/golden.jsonl`: 25 direct lookup, 5 cross reference, 3 multi document, 3 out of scope, 4 unanswerable. Every expected id exists and every fact appears verbatim in an expected chunk (re-check after edits: `python eval/check_golden.py`).
+
+### First retrieval numbers (33 answerable items, UNVERIFIED draft)
+| Mode | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|
+| BM25 | 0.434 | 0.480 | 0.299 |
+| Dense | 0.591 | 0.758 | 0.512 |
+| Hybrid (RRF) | 0.480 | 0.616 | 0.413 |
+
+Recall@10 for dense by category: direct lookup 0.86, cross reference 0.30, multi document 0.67.
+
+Observations:
+- Hybrid is worse than dense alone. BM25 is weak on natural-language questions and equal-weight RRF lets it push dense hits out of the top 10. It still wins on exact ids ("Objective DA-01": BM25 rank 1, dense rank 5).
+- Cross-reference questions fail in every mode (Art. 2(2) is not found for "Does the AI Act apply directly to AI in aircraft?"). This is the job of the agent's query planning and cross-reference following, not of single-shot retrieval.
+- Do not tune BM25 or RRF weights on these 33 items: they are the test set. Split off a dev set first.
+
 ### Open
-- Omar: spot-check `docs/spot_check_chunks.md`.
-- Next: BM25, dense and hybrid retrieval with a CLI.
+- Omar: spot-check `docs/spot_check_chunks.md` and verify `eval/golden.jsonl` (set `verified_by_human: true`).
+- Decide: dev/test split before any retrieval tuning.
