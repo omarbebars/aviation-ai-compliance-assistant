@@ -24,6 +24,11 @@ from compliance_assistant.retrieval.fusion import rrf
 DOC_LABEL = {"ai_act": "EU AI Act", "easa_cp2": "EASA AI Concept Paper Issue 02",
              "easa_cp3": "EASA AI Concept Paper proposed Issue 03"}
 MAX_PLANS = 3  # first plan + 2 requeries
+# Domain rule: a checklist for an aviation AI system must start from applicability. Retrieval
+# alone tends to miss these (Week 1: Art. 2(2) not in any top 10), so checklists always see them.
+# Question mode does not use them, so the golden-set eval still measures retrieval honestly.
+SCOPE_ANCHORS = ["ai_act:Art. 2(2)", "ai_act:Art. 6(1)", "ai_act:Annex I Section B point 20",
+                 "ai_act:Art. 108 point (1)"]
 MIN_RELEVANT = 2
 AUDIT_DIR = ROOT / "data" / "audit"
 
@@ -64,6 +69,8 @@ class State(TypedDict, total=False):
     context: list[str]
     items: list[dict]
     dropped: list[dict]
+    citations_checked: int
+    citations_failed: int
     drafts: int
     feedback: str
     review: dict
@@ -144,7 +151,8 @@ def follow_refs(s: State) -> State:
             forward += [exact] if exact in chunks else children.get((rel.doc_id, ref), [])[:2]
     # ponytail: fixed caps; articles before recitals. Rank by relevance if context gets noisy.
     reverse.sort(key=lambda i: "Recital" in i)
-    extra = [i for i in dict.fromkeys(forward[:6] + reverse[:6]) if i not in s["relevant"]]
+    anchors = [a for a in SCOPE_ANCHORS if a in chunks] if s["mode"] == "checklist" else []
+    extra = [i for i in dict.fromkeys(anchors + forward[:6] + reverse[:6]) if i not in s["relevant"]]
     return {"context": s["relevant"] + extra}
 
 
@@ -155,8 +163,8 @@ def draft(s: State) -> State:
         user += f"Feedback on the previous draft:\n{s['feedback']}\n\n"
     user += f"Passages:\n{passages(s['context'])}"
     d = structured(Draft, prompts.DRAFT, user)
-    return {"items": [i.model_dump() for i in d.items], "drafts": s.get("drafts", 0) + 1,
-            "feedback": ""}
+    items = [] if d.unanswerable else [i.model_dump() for i in d.items]
+    return {"items": items, "drafts": s.get("drafts", 0) + 1, "feedback": ""}
 
 
 def verify_citations(s: State) -> State:
@@ -176,7 +184,11 @@ def verify_citations(s: State) -> State:
     if len(dropped) > len(kept):
         feedback = "These items were rejected because their citations failed verification. " \
                    "Copy quotes exactly from the passages.\n" + json.dumps(dropped, indent=1)
-    return {"items": kept, "dropped": s.get("dropped", []) + dropped, "feedback": feedback}
+    n_cits = sum(len(it["citations"]) for it in s["items"])
+    n_bad = n_cits - sum(len(it["citations"]) for it in kept)
+    return {"items": kept, "dropped": s.get("dropped", []) + dropped, "feedback": feedback,
+            "citations_checked": s.get("citations_checked", 0) + n_cits,
+            "citations_failed": s.get("citations_failed", 0) + n_bad}
 
 
 def human_review(s: State) -> State:
@@ -217,6 +229,9 @@ def finalize(s: State, config) -> State:
 
 
 def unanswerable(s: State) -> State:
+    if s.get("citations_checked"):  # the LLM answered, but nothing survived verification
+        return {"refusal": "No answer could be given with citations that pass verification. "
+                           "Rephrase the request or consult the sources directly."}
     return {"refusal": "The indexed documents (EU AI Act, EASA AI Concept Paper Issue 02 and "
                        "proposed Issue 03) do not answer this request."}
 

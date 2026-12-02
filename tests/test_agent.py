@@ -97,6 +97,24 @@ def test_nothing_relevant_after_requeries_is_unanswerable(run):
     assert "do not answer" in out["refusal"] and calls["draft"] == 0
 
 
+def test_drafter_unanswerable_flag_wins_over_items(run, monkeypatch):
+    make, _ = run
+    make("warm up fixture patches")  # installs fake retriever and audit dir
+
+    def unanswerable_draft(schema, system, user):
+        if schema is g.Draft:  # items present, but the drafter says the sources do not answer
+            return g.Draft(items=[g.Item(**GOOD)], unanswerable=True)
+        return {g.ScopeResult: g.ScopeResult(in_scope=True, reason=""),
+                g.Queries: g.Queries(queries=["q"]),
+                g.Graded: g.Graded(relevant_ids=[c.chunk_id for c in CHUNKS])}[schema]
+
+    monkeypatch.setattr(g, "structured", unanswerable_draft)
+    out = g.build(InMemorySaver()).invoke({"request": "What does the FAA require?",
+                                           "mode": "question"},
+                                          {"configurable": {"thread_id": "t2"}})
+    assert "do not answer" in out["refusal"] and "result" not in out
+
+
 def test_proposed_flag_only_when_all_citations_proposed(run):
     make, _ = run
     _, _, out = make("question", drafts=[[GOOD, PROPOSED]])

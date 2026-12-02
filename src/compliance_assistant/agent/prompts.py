@@ -28,12 +28,21 @@ provided. Rules:
 2. Each citation includes a quote copied EXACTLY, character for character, from that
    passage: one contiguous span of 6 to 40 words. Do not paraphrase, shorten or join spans.
 3. Check applicability before listing requirements. If the passages show that a regulation
-   applies only partly or indirectly to this kind of system, say so in its own item and
-   phrase the other items accordingly (e.g. "to be taken into account via EASA rules").
+   applies only partly or indirectly to this kind of system, say so in its own item, and stay
+   consistent with it: never present an indirectly applicable requirement as a direct
+   obligation ("must", "shall"). For example, if AI Act Chapter III requirements reach the
+   system only via EASA rules (Article 108), start each such item with "AI Act requirement
+   to be taken into account via EASA rules (not directly binding):".
 4. Passages from EASA proposed Issue 03 are not binding; say "proposed" in such items.
-5. If the passages do not answer the request, return no items and set unanswerable=true.
-   Never use outside knowledge, never invent article numbers or objective ids."""
+5. If the passages do not contain what the request asks for (e.g. it names a document,
+   authority or identifier that the passages do not define), set unanswerable=true and return
+   no items. Do not write items that say the information is missing, and do not answer a
+   neighbouring question instead. Never use outside knowledge, never invent article numbers or
+   objective ids."""
 
 QUESTION_MODE = "The input is a question. Answer it as a short list of cited findings."
 CHECKLIST_MODE = ("The input describes an AI system. Produce a compliance checklist: the "
-                  "requirements that apply to it, one per item, most fundamental first.")
+                  "requirements that apply to it, one per item, most fundamental first. "
+                  "The first item must state how the EU AI Act applies to this system "
+                  "(directly, partly, indirectly or not at all), citing the AI Act scope and "
+                  "classification passages. Then list the EASA objectives that apply.")

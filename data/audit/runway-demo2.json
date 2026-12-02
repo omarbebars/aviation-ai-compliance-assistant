@@ -1,0 +1,221 @@
+{
+  "thread_id": "runway-demo2",
+  "finished_at": "2026-12-02T18:08:51+00:00",
+  "request": "Camera-based runway detection for landing guidance on a commercial aircraft. Deep learning object detector, frozen model, assists the pilot (no autonomous control).",
+  "mode": "checklist",
+  "items": [
+    {
+      "requirement": "The system should be treated as an AI system used in aviation only to the extent it is a narrow, defined-function system in an operational context, and the proposed EASA guidance should be taken into account because it is not binding.",
+      "proposed": true,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper proposed Issue 03",
+          "section": "B.1",
+          "page": 7,
+          "proposed": true,
+          "quote": "The scope of AI considered in aviation is necessarily limited to artificial narrow intelligence, i.e. systems designed for defined functions and operational contexts",
+          "chunk_id": "easa_cp3:B.1"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "The applicant should identify the end user, here the pilot/operator, and describe the pilot\u2019s role, responsibilities, teaming level, and expected expertise for interacting with the runway-detection guidance system.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "Objective CO-01",
+          "page": 23,
+          "proposed": false,
+          "quote": "The applicant should identify the list of end users that are intended to interact with the AI-based system, together with their roles, their responsibilities",
+          "chunk_id": "easa_cp2:Objective CO-01"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "The applicant should identify the goals and high-level tasks performed by the pilot when using the system, namely runway recognition, selection, and use of the displayed landing guidance.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "Objective CO-02",
+          "page": 23,
+          "proposed": false,
+          "quote": "For each end user, the applicant should identify which goals and associated high- level tasks are intended to be performed in interaction with the AI-based system.",
+          "chunk_id": "easa_cp2:Objective CO-02"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "The system should be defined as the aircraft runway-detection and landing-guidance function described in the passages, taking account of the domain-specific meaning of system.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "Objective CO-03",
+          "page": 23,
+          "proposed": false,
+          "quote": "The applicant should determine the AI-based system taking into account domain- specific definitions of \u2018system\u2019.",
+          "chunk_id": "easa_cp2:Objective CO-03"
+        },
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.1.1",
+          "page": 161,
+          "proposed": false,
+          "quote": "The VLS provides landing guidance for Part 91 (General Aviation) aircraft on hard-surface runways in daytime visual meteorological conditions (VMC)",
+          "chunk_id": "easa_cp2:F.2.1.1.1"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "The system should be classified with adequate justification, and the passages indicate it is an advisory human-augmentation function because it provides information to the pilot without suggesting action or making decisions.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "Objective CL-01",
+          "page": 28,
+          "proposed": false,
+          "quote": "The applicant should classify the AI-based system, based on the levels presented in Table 2, with adequate justifications.",
+          "chunk_id": "easa_cp2:Objective CL-01"
+        },
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.1.4",
+          "page": 165,
+          "proposed": false,
+          "quote": "The AI Level 1A \u2018Human augmentation\u2019 classification is justified by only providing additional/advisory information",
+          "chunk_id": "easa_cp2:F.2.1.1.4"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "A safety support assessment should be performed for the AI-based runway-detection subsystem, including AI/ML-specific issues introduced by the deep learning model.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "Objective SA-01",
+          "page": 34,
+          "proposed": false,
+          "quote": "The applicant should perform a safety (support) assessment for all AI-based (sub)systems, identifying and addressing specificities introduced by AI/ML usage.",
+          "chunk_id": "easa_cp2:Objective SA-01"
+        },
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.2.1",
+          "page": 166,
+          "proposed": false,
+          "quote": "For the purpose of this use case discussion, the system can contribute to failure conditions up to Hazardous",
+          "chunk_id": "easa_cp2:F.2.1.2.1"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "For this kind of advisory landing-guidance use, the assessment should focus on established aviation safety-support risk assessment methods rather than treating it as an autonomous-control system.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.2.1",
+          "page": 166,
+          "proposed": false,
+          "quote": "More severe failure conditions should be considered in the case of linking the system to an autopilot",
+          "chunk_id": "easa_cp2:F.2.1.2.1"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "The applicant should describe the machine-learning model architecture used for runway geometry extraction, including the uncertainty-estimation approach.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.3.2",
+          "page": 169,
+          "proposed": false,
+          "quote": "The applicant should describe the ML model architecture.",
+          "chunk_id": "easa_cp2:F.2.1.3.2"
+        },
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.3.2",
+          "page": 169,
+          "proposed": false,
+          "quote": "the convolutional deep neural network used for runway geometry extraction, including aleatoric uncertainty estimation",
+          "chunk_id": "easa_cp2:F.2.1.3.2"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    },
+    {
+      "requirement": "The applicant should identify what data must be recorded so continuous safety assessment can be supported, including inputs or derived quantities and outputs that can be compared against available references.",
+      "proposed": false,
+      "citations": [
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.2.1",
+          "page": 166,
+          "proposed": false,
+          "quote": "Objective SA-02: The applicant should identify which data needs to be recorded for the purpose of supporting the continuous safety assessment.",
+          "chunk_id": "easa_cp2:F.2.1.2.1"
+        },
+        {
+          "source": "EASA AI Concept Paper Issue 02",
+          "section": "F.2.1.2.1",
+          "page": 166,
+          "proposed": false,
+          "quote": "Outputs can be compared against GPS and ILS (when available), to identify discrepancies not explained by the precision level of these systems.",
+          "chunk_id": "easa_cp2:F.2.1.2.1"
+        }
+      ],
+      "review": {
+        "action": "approve",
+        "comment": "auto"
+      }
+    }
+  ],
+  "dropped_by_verifier": [],
+  "queries": [
+    "Camera-based runway detection for landing guidance on a commercial aircraft. Deep learning object detector, frozen model, assists the pilot (no autonomous control).",
+    "EU AI Act scope aviation safety component camera-based runway detection landing guidance commercial aircraft classifier product safety component under aviation product legislation",
+    "EASA AI Concept Paper Issue 02 and proposed Issue 03 applicability camera-based runway detection landing guidance commercial aircraft pilot assistance no autonomous control",
+    "EU AI Act Article 6 classification high-risk AI system safety component aviation product use for landing guidance object detection",
+    "EASA AI Concept Paper objective on human oversight pilot assistance landing guidance runway detection deep learning object detector",
+    "EU AI Act Article 10 data governance and data quality training validation testing data for runway detection object detector",
+    "EU AI Act robustness accuracy cybersecurity logging for deep learning vision system runway detection landing guidance"
+  ],
+  "disclaimer": "Not legal advice. Requires review by a qualified person."
+}

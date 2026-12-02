@@ -45,3 +45,9 @@ def test_misquote_one_word_changed_fails():
 
 def test_trivially_short_quote_fails():
     assert "too short" in check("ai_act:Art. 10(3)", "shall be")
+
+
+def test_pasting_a_whole_paragraph_fails():
+    long = Chunk(**{**ART_10_3.model_dump(), "text": " ".join(f"word{i}" for i in range(120))})
+    quote = " ".join(f"word{i}" for i in range(101))
+    assert "too long" in verify(Citation(chunk_id=long.chunk_id, quote=quote), {long.chunk_id: long})

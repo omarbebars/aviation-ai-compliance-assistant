@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from compliance_assistant.ingest.chunk_schema import Chunk
 
 MIN_QUOTE_WORDS = 4  # "shall be" proves nothing
+MAX_QUOTE_WORDS = 100  # catches pasted paragraphs; length is readability, not correctness
 _TYPO = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"',
                        "–": "-", "—": "-", "\xa0": " "})
 
@@ -33,6 +34,8 @@ def verify(citation: Citation, retrieved: dict[str, Chunk]) -> str | None:
     quote = normalise(citation.quote).strip(" .\"'")
     if len(quote.split()) < MIN_QUOTE_WORDS:
         return f"quote too short (fewer than {MIN_QUOTE_WORDS} words)"
+    if len(quote.split()) > MAX_QUOTE_WORDS:
+        return f"quote too long (more than {MAX_QUOTE_WORDS} words)"
     if quote not in normalise(chunk.text):
         return f"quote not found verbatim in {citation.chunk_id}"
     return None

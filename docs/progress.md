@@ -45,3 +45,40 @@ Observations:
 ### Open
 - Omar: verify `eval/golden.jsonl` before results go into the README or thesis.
 - Decide: dev/test split before any retrieval tuning.
+
+## Week 2: agent, citations, guardrails
+
+### What works
+- Citation verifier (`guardrails/citations.py`), deterministic: a citation must point to a chunk retrieved for this request and quote it verbatim (whitespace, case and typographic quotes normalised), 4 to 100 words. Tests use fabricated sections, unretrieved articles and one-word misquotes.
+- LangGraph agent (`agent/graph.py`): scope_check, plan_queries, retrieve (dense + BM25 per query, RRF, max 8 candidates per document), grade, requery (max 2), follow_refs (forward refs and articles that cite the relevant chunks), draft, verify_citations (redraft once if most items fail), human_review interrupt (checklists), finalize with audit JSON in `data/audit/`.
+- LLM: one OpenAI-compatible client; default OpenAI `gpt-5.4-mini`, Groq or Gemini via `LLM_PROVIDER`.
+- CLI: `python -m compliance_assistant.agent "question"` and `--checklist "system description"` (terminal review, or `--auto-approve`).
+- 32 tests, including offline graph tests with a fake LLM (refusal, fabricated citation dropped, redraft, unanswerable, review loop with edit/reject and audit trail).
+
+### Agent eval (question mode, 40 items, UNVERIFIED draft, mean of 3 runs, range in brackets)
+| Metric | Mean | Range |
+|---|---|---|
+| Refusal accuracy (7 should refuse, 33 should answer) | 0.958 | 0.925 to 0.975 |
+| Context recall (expected ids among passages the drafter saw) | 0.810 | 0.768 to 0.864 |
+| Cited recall (expected ids among final citations) | 0.706 | 0.652 to 0.753 |
+| Facts found in cited quotes | 0.844 | 0.788 to 0.879 |
+| Citation validity before the verifier filters | 0.953 | 0.931 to 0.972 |
+
+Context recall by category: direct lookup 0.847, cross reference 0.611, multi document 0.833. Compare single-shot dense Recall@10: 0.86, 0.30, 0.67. The agent's gain is mostly on cross references (query planning, per-document quota, reference following).
+
+Shown citations are valid by construction: the verifier removes the 3 to 7% that fail.
+
+### Findings and fixes during Week 2
+- Retrieval: the EASA papers discuss the AI Act so much that they crowded it out (0 AI Act chunks in the top 20 for "Does the AI Act apply directly to AI in aircraft?"). Fix: at most 8 candidates per document.
+- Art. 2(2) is now reached through reverse references: Annex I Section B point 20 is retrieved, and Art. 2(2) cites Annex I.
+- The drafter's `unanswerable` flag was ignored by the graph. Fixed.
+- Quote cap: a 50-word maximum rejected about 20% of valid verbatim citations and caused false refusals. Raised to 100 (catches pasted paragraphs only). When all citations fail, the refusal now says so instead of claiming the documents do not answer.
+- Checklist mode: the drafter cited the Machinery Directive (Annex I Section A) for aviation and listed AI Act Art. 10/12/13 as direct obligations. Fixes: checklists always include the scope chain (Art. 2(2), Art. 6(1), Annex I Section B point 20, Art. 108 point (1)) as a deliberate domain rule, and the prompt requires indirect requirements to be labelled "to be taken into account via EASA rules (not directly binding)". Question mode does not use these anchors.
+
+### Caveats
+- Run-to-run variance is large on 40 items (refusal accuracy 0.925 to 0.975). Always report the mean of several runs.
+- Test-set contamination: the prompt rule on unanswerable requests was tightened after seeing g037 to g039 fail. The refusal numbers are therefore optimistic. Needs fresh unanswerable items in a held-out set.
+- Unanswerable items still sometimes get "soft" answers (the drafter writes items saying the information is missing instead of refusing).
+- Checklist output varies between runs; the human review step is the safeguard.
+- EASA Issue 03: about 10 of 644 chunks have characters lost in PDF extraction (the font maps some glyphs, e.g. "ti", "q", "k", to spaces: "func on", "re uirements"). Quotes still verify because they are checked against the same text.
+- Token cost is not tracked yet; Langfuse in Week 3 will add it.

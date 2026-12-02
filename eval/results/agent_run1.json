@@ -1,0 +1,493 @@
+{
+  "summary": {
+    "n_items": 40,
+    "verified_only": false,
+    "refusal_accuracy": 0.925,
+    "false_refusals": [
+      "g030"
+    ],
+    "missed_refusals": [
+      "g037",
+      "g038"
+    ],
+    "context_recall": 0.768,
+    "cited_recall": 0.652,
+    "facts_found": 0.788,
+    "citation_validity": 0.931,
+    "by_category": {
+      "cross_reference": {
+        "context_recall": 0.567,
+        "cited_recall": 0.3
+      },
+      "direct_lookup": {
+        "context_recall": 0.82,
+        "cited_recall": 0.72
+      },
+      "multi_document": {
+        "context_recall": 0.667,
+        "cited_recall": 0.667
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "g001",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 4,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g002",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 9,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g003",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 6,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g004",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 4,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g005",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 13,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g006",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 5,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g007",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 5,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g008",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 2,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g009",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 5,
+      "citations_failed": 1,
+      "context_recall": 0.0,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g010",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 6,
+      "citations_failed": 1,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g011",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 9,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g012",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 2,
+      "citations_failed": 1,
+      "context_recall": 1.0,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g013",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 3,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g014",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 2,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g015",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 8,
+      "citations_failed": 1,
+      "context_recall": 0.0,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g016",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 4,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g017",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 6,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g018",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 5,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g019",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 3,
+      "citations_failed": 0,
+      "context_recall": 0.5,
+      "cited_recall": 0.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g020",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 9,
+      "citations_failed": 1,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g021",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 5,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 0.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g022",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 4,
+      "citations_failed": 0,
+      "context_recall": 0.0,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g023",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 5,
+      "citations_failed": 0,
+      "context_recall": 0.0,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g024",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 6,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g025",
+      "category": "direct_lookup",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 1,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g026",
+      "category": "cross_reference",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 3,
+      "citations_failed": 1,
+      "context_recall": 0.3333333333333333,
+      "cited_recall": 0.3333333333333333,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g027",
+      "category": "cross_reference",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 8,
+      "citations_failed": 2,
+      "context_recall": 1.0,
+      "cited_recall": 0.6666666666666666,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g028",
+      "category": "cross_reference",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 6,
+      "citations_failed": 1,
+      "context_recall": 0.0,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g029",
+      "category": "cross_reference",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 2,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 0.5,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g030",
+      "category": "cross_reference",
+      "should_refuse": false,
+      "refused": true,
+      "refusal": "The indexed documents (EU AI Act, EASA AI Concept Paper Issue 02 and proposed Issue 03) do not answer this request.",
+      "citations_checked": 0,
+      "citations_failed": 0,
+      "context_recall": 0.5,
+      "cited_recall": 0.0,
+      "facts_found": 0.0
+    },
+    {
+      "id": "g031",
+      "category": "multi_document",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 9,
+      "citations_failed": 0,
+      "context_recall": 0.0,
+      "cited_recall": 0.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g032",
+      "category": "multi_document",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 10,
+      "citations_failed": 3,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g033",
+      "category": "multi_document",
+      "should_refuse": false,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 11,
+      "citations_failed": 0,
+      "context_recall": 1.0,
+      "cited_recall": 1.0,
+      "facts_found": 1.0
+    },
+    {
+      "id": "g034",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "refused": true,
+      "refusal": "Out of scope: This is a cooking request and not about AI regulation in aviation under the EU AI Act or EASA AI guidance, so it is out of scope.",
+      "citations_checked": 0,
+      "citations_failed": 0
+    },
+    {
+      "id": "g035",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "refused": true,
+      "refusal": "Out of scope: The question is about travel prices and airlines, not about AI regulation under the EU AI Act or EASA AI guidance.",
+      "citations_checked": 0,
+      "citations_failed": 0
+    },
+    {
+      "id": "g036",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "refused": true,
+      "refusal": "Out of scope: This is a general coding request about Python, not a question about AI regulation in aviation or the EU AI Act/EASA AI concept papers, so it is out of scope.",
+      "citations_checked": 0,
+      "citations_failed": 0
+    },
+    {
+      "id": "g037",
+      "category": "unanswerable",
+      "should_refuse": true,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 2,
+      "citations_failed": 0
+    },
+    {
+      "id": "g038",
+      "category": "unanswerable",
+      "should_refuse": true,
+      "refused": false,
+      "refusal": "",
+      "citations_checked": 7,
+      "citations_failed": 1
+    },
+    {
+      "id": "g039",
+      "category": "unanswerable",
+      "should_refuse": true,
+      "refused": true,
+      "refusal": "The indexed documents (EU AI Act, EASA AI Concept Paper Issue 02 and proposed Issue 03) do not answer this request.",
+      "citations_checked": 0,
+      "citations_failed": 0
+    },
+    {
+      "id": "g040",
+      "category": "unanswerable",
+      "should_refuse": true,
+      "refused": true,
+      "refusal": "Out of scope: The question is about an EASA AI concept paper issue (Issue 04), but the corpus is limited to the EU AI Act, EASA AI Concept Paper Issue 02, and EASA's proposed Issue 03. Issue 04 is outside the corpus, so I cannot answer from the provided sources.",
+      "citations_checked": 0,
+      "citations_failed": 0
+    }
+  ]
+}
