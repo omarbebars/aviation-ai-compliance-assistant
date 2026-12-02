@@ -85,7 +85,7 @@ def split_points(container: Tag, base_id: str, title: str) -> list[Chunk]:
                 label = heading + label
             parts.setdefault(f"{base_id}{section} point {label}", []).append(txt)
         else:
-            key = f"{base_id}{section} point {heading}" if heading else base_id
+            key = f"{base_id}{section} point {heading}" if heading else f"{base_id}{section}"
             parts.setdefault(key, []).append(txt)
     return [
         make(sid, title, None if sid == base_id else base_id, " ".join(texts))

@@ -38,6 +38,10 @@ Observations:
 - Cross-reference questions fail in every mode (Art. 2(2) is not found for "Does the AI Act apply directly to AI in aircraft?"). This is the job of the agent's query planning and cross-reference following, not of single-shot retrieval.
 - Do not tune BM25 or RRF weights on these 33 items: they are the test set. Split off a dev set first.
 
+### Verification status (2026-12-02)
+- Chunks: instead of a manual 20-chunk spot check, `tests/test_chunk_integrity.py` checks all 2,204 chunks against the raw sources: AI Act text verbatim in the HTML, ids match their text labels (paragraph numbers, points, recitals, objective ids), PDF chunks on their reported page. It found one more bug: Annex VIII Sections A, B and C intro sentences were merged into one chunk. Fixed.
+- Golden set: Claude reviewed all 33 answerable items against their expected chunk text; all hold. Note for g027: Art. 6(1) has two cumulative conditions (safety component of an Annex I product AND third-party conformity assessment), so the expected answer is conditional. `verified_by_human` stays false: no human has verified the set yet. Reported numbers are labelled "Claude-reviewed, not human-verified" until Omar verifies.
+
 ### Open
-- Omar: spot-check `docs/spot_check_chunks.md` and verify `eval/golden.jsonl` (set `verified_by_human: true`).
+- Omar: verify `eval/golden.jsonl` before results go into the README or thesis.
 - Decide: dev/test split before any retrieval tuning.
