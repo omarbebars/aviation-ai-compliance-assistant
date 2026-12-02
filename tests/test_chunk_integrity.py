@@ -40,9 +40,9 @@ def test_ai_act_ids_match_text_labels(chunks):
     for c in chunks:
         if c.doc_id != "ai_act":
             continue
-        if m := re.fullmatch(r"Art\. \d+\((\d+)\)", c.section_id):  # paragraph: "2. ..."
-            ok = c.text.startswith(f"{m.group(1)}.")
-        elif m := re.search(r"point (\d+(?:\.\d+)*)$", c.section_id):  # "3.1. ..."
+        # paragraph "Art. 10(2)" -> "2. ...", numbered point "Annex VII point 3.1" -> "3.1. ..."
+        if m := (re.fullmatch(r"Art\. \d+\((\d+)\)", c.section_id)
+                 or re.search(r"point (\d+(?:\.\d+)*)$", c.section_id)):
             ok = c.text.startswith(f"{m.group(1)}.")
         elif m := re.search(r"point (?:\d+)?(\([a-z0-9]+\))$", c.section_id):  # "(a) ..."
             ok = c.text.startswith(m.group(1))
