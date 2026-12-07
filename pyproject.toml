@@ -6,6 +6,8 @@ requires-python = ">=3.12"
 dependencies = [
     "rank-bm25==0.2.2",
     "chromadb==1.5.9",
+    "langsmith==0.16.5",
+    "streamlit==1.68.0",
     "openai==3.60.0",
     "langgraph==1.2.25",
     "langgraph-checkpoint-sqlite==3.1.3",
