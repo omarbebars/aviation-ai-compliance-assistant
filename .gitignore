@@ -19,3 +19,5 @@ __pycache__/
 .idea/
 Thumbs.db
 desktop.ini
+data/audit/
+data/checkpoints.sqlite*
