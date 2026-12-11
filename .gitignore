@@ -3,8 +3,6 @@
 
 # Source documents and generated data (rebuild with scripts/download_sources.py)
 data/raw/
-data/processed/
-data/index/
 
 # Python
 __pycache__/
